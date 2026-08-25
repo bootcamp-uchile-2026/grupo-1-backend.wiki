@@ -54,25 +54,3 @@ POST /devoluciones
 PATCH /devoluciones/:id
 DELETE /devoluciones/:id
 ```
-
-porque el wireframe actual no demuestra esas operaciones.
-
----
-
-## Contenido de ayuda
-
-Si el contenido informativo se obtiene desde Backend, puede modelarse posteriormente mediante un recurso común de ayuda.
-
-Sin embargo, no se crean endpoints adicionales mientras este comportamiento no esté requerido por el alcance del Hito.
-
----
-
-## Conclusión
-
-La existencia de una página en Frontend no implica automáticamente la existencia de un Controller.
-
-```text
-Página Frontend ≠ Recurso Backend
-```
-
-El Backend se diseña a partir de las operaciones y datos que necesita consumir la interfaz.
