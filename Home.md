@@ -48,17 +48,3 @@ Durante el Hito 1 se desarrolla la estructura inicial de servicios para soportar
 - Registro e inicio de sesión
 - Usuarios
 
-Actualmente los datos y contratos se encuentran preparados para una etapa inicial del proyecto.
-
-No forman parte del alcance actual:
-
-- Base de datos
-- JWT
-- Guards
-- Roles
-- Hash de contraseñas
-- Pasarela de pagos
-- Integraciones externas
-- Microservicios
-
-Estas funcionalidades serán evaluadas según los siguientes hitos y contenidos del Bootcamp.
