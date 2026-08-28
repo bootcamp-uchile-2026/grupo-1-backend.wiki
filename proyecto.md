@@ -25,12 +25,9 @@ El proyecto está construido con **NestJS** y expone una API REST para proporcio
 ## 🛠 Tecnologías
 
 - TypeScript
-- Node.js
 - NestJS
 - REST API
 - Swagger / OpenAPI
-- ESLint
-- Prettier
 - Git
 - GitHub
 
@@ -40,11 +37,14 @@ El proyecto está construido con **NestJS** y expone una API REST para proporcio
 
 Durante el Hito 1 se desarrolla la estructura inicial de servicios para soportar funcionalidades relacionadas con:
 
+- Carrito de compras
+- Sign in / Sign out
+- Registro e inicio de sesión
+- Buscador
 - Productos
 - Categorías
 - Colecciones
 - Comunidad
-- Carrito de compras
-- Registro e inicio de sesión
-- Usuarios
+
+
 
