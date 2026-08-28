@@ -29,13 +29,6 @@ CarritoController
 | GET | `/categorias` | `CategoriasController` | Obtener categorías |
 | GET | `/categorias?destacada=true` | `CategoriasController` | Obtener categorías populares |
 | GET | `/colecciones` | `ColeccionesController` | Obtener contenido de inspiración / Looks |
-| POST | `/auth/registro` | `AuthController` | Registrar usuario |
-| POST | `/auth/login` | `AuthController` | Iniciar sesión |
-| GET | `/usuarios/:usuarioId/carrito` | `CarritoController` | Consultar carrito |
-| POST | `/usuarios/:usuarioId/carrito/items` | `CarritoController` | Agregar producto al carrito |
-| PATCH | `/usuarios/:usuarioId/carrito/items/:varianteId` | `CarritoController` | Modificar cantidad |
-| DELETE | `/usuarios/:usuarioId/carrito/items/:varianteId` | `CarritoController` | Eliminar producto del carrito |
-
 ---
 
 # 4. ProductosController
@@ -191,190 +184,7 @@ Este servicio permite obtener las imágenes o colecciones mostradas en la secci�
 
 ---
 
-# 7. AuthController
-
-Ruta base:
-
-```http
-/auth
-```
-
-El Header de Home permite:
-
-```text
-Sign Up
-Sign In
-```
-
----
-
-## Registro
-
-```http
-POST /auth/registro
-```
-
-### DTO de entrada
-
-```text
-RegistrarUsuarioDto
-```
-
-### DTO de salida
-
-```text
-UsuarioResponseDto
-```
-
-### Código HTTP esperado
-
-```text
-201 Created
-```
-
----
-
-## Inicio de sesión
-
-```http
-POST /auth/login
-```
-
-### DTO de entrada
-
-```text
-LoginDto
-```
-
-### DTO de salida
-
-```text
-AuthResponseDto
-```
-
-### Código HTTP esperado
-
-```text
-200 OK
-```
-
----
-
-# 8. CarritoController
-
-Ruta base:
-
-```http
-/usuarios/:usuarioId/carrito
-```
-
-El icono del carrito del Header permite acceder al carrito del usuario.
-
----
-
-## Consultar carrito
-
-```http
-GET /usuarios/:usuarioId/carrito
-```
-
-### Path Parameter
-
-```text
-usuarioId
-```
-
-### Respuesta
-
-```text
-CarritoResponseDto
-```
-
----
-
-## Agregar producto
-
-```http
-POST /usuarios/:usuarioId/carrito/items
-```
-
-### Path Parameter
-
-```text
-usuarioId
-```
-
-### DTO de entrada
-
-```text
-AgregarItemCarritoDto
-```
-
-### DTO de salida
-
-```text
-CarritoResponseDto
-```
-
----
-
-## Modificar cantidad
-
-```http
-PATCH /usuarios/:usuarioId/carrito/items/:varianteId
-```
-
-### Path Parameters
-
-```text
-usuarioId
-varianteId
-```
-
-### DTO de entrada
-
-```text
-ActualizarCantidadDto
-```
-
-### DTO de salida
-
-```text
-CarritoResponseDto
-```
-
----
-
-## Eliminar producto
-
-```http
-DELETE /usuarios/:usuarioId/carrito/items/:varianteId
-```
-
-### Path Parameters
-
-```text
-usuarioId
-varianteId
-```
-
-### DTO de salida
-
-```text
-CarritoResponseDto
-```
-
-El contrato actual utiliza:
-
-```text
-200 OK
-```
-
-porque después de eliminar la línea puede devolverse el carrito actualizado.
-
----
-
-# 9. DTOs utilizados por Home
+# 7. DTOs utilizados por Home
 
 ## DTOs de entrada
 
@@ -401,7 +211,7 @@ ItemCarritoResponseDto
 
 ---
 
-# 10. Resumen por Controller
+# 8. Resumen por Controller
 
 ## ProductosController
 
@@ -426,24 +236,6 @@ destacada
 
 ```text
 GET /colecciones
-```
-
-## AuthController
-
-```text
-POST /auth/registro
-POST /auth/login
-```
-
-## CarritoController
-
-```text
-GET    /usuarios/:usuarioId/carrito
-POST   /usuarios/:usuarioId/carrito/items
-PATCH  /usuarios/:usuarioId/carrito/items/:varianteId
-DELETE /usuarios/:usuarioId/carrito/items/:varianteId
-```
-
 ---
 
 # 11. Resumen de servicios de Home
@@ -452,14 +244,12 @@ DELETE /usuarios/:usuarioId/carrito/items/:varianteId
 ProductosController     → 2 operaciones HTTP
 CategoriasController    → 1 operación HTTP
 ColeccionesController   → 1 operación HTTP
-AuthController          → 2 operaciones HTTP
-CarritoController       → 4 operaciones HTTP
 ```
 
 Total:
 
 ```text
-10 operaciones HTTP principales
+4 operaciones HTTP principales
 ```
 
 > Las variantes como `?destacada=true`, `?genero=mujer`, `?oferta=true` o `?novedad=true` son Query Parameters del mismo endpoint y no se cuentan como métodos HTTP adicionales.
@@ -479,19 +269,8 @@ HOME
  │     └── GET /categorias
  │
  ├── Inspiración
- │     └── GET /colecciones
- │
- ├── Sign Up
- │     └── POST /auth/registro
- │
- ├── Sign In
- │     └── POST /auth/login
- │
- └── Carrito
-       ├── GET
-       ├── POST
-       ├── PATCH
-       └── DELETE
+       └── GET /colecciones
+ 
 ```
 
 ---
@@ -511,6 +290,4 @@ La pantalla consume distintos recursos existentes:
 Productos
 Categorías
 Colecciones
-Auth
-Carrito
 ```
