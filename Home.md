@@ -4,10 +4,6 @@
 
 La página Home de StyleNow consume distintos servicios Backend para mostrar contenido dinámico y permitir acciones principales del usuario.
 
-La Home no necesita un `HomeController`.
-
-Se reutilizan Controllers existentes según el recurso correspondiente.
-
 ---
 
 ## 2. Controllers utilizados
